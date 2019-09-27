@@ -59,7 +59,7 @@ I don't care of what anyone says about bytes or what they learned in school.
 I don't work with bytes. I work with information, encapsulated in language constructs (objects, functions, etc.).
 I don't work with bytes (directly), and most people don't.
 
-At the end of the day, it's your choice. You find solace in the zen of python and invoke "explicit is better than implicit", and with faith and zeal, write this:
+At the end of the day, it's your choice. You can find solace in the zen of python and invoke "explicit is better than implicit", and with faith and zeal, write this:
 ```
 data_to_store = my_serializer(data)
 store[here] = data_to_store

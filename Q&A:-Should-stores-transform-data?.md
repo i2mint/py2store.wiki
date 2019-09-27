@@ -15,14 +15,14 @@ You have three main aspects you can change more or less easily:
 **Alice**: You can use JsonStore as is, if the data you're storing is a python dict and the values of that dict are all already Jsonizable.
 And if either of those two conditions are not met, you write code to bring it to that level, and there's a place in the store object to put that code (_obj_to_data) so that you can put that code where it belongs: Attached to(but not entangled with) the store object. And most of all remove it from where it DEFINITELY DOES NOT BELONG: The business logic code.
 
-**Bob**: I see . Storage should only store and read, not transform the data
+**Bob**: I see. But storage should only store and read, not _transform_ the data!
 
 **Alice**: "Storage should only store and read, not transform the data"?
 Think again
 Really: Think again.
 Hint 1: When does "storing data" NOT transform data?
 
-**Bob**: I mean not to decode, transcode ore compress
+**Bob**: I mean not to decode, transcode or compress!
 
 **Alice**: Storage transforms data. Almost always. But some of these transformations are taken for granted, because there's so often "attached" (i.e. "co-occur") with the raw process of storing.
 Secondly, this is why I emphasize this:

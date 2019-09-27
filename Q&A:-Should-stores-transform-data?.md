@@ -17,10 +17,7 @@ And if either of those two conditions are not met, you write code to bring it to
 
 **Bob**: I see. But storage should only store and read, not _transform_ the data!
 
-**Alice**: "Storage should only store and read, not transform the data"?
-Think again
-Really: Think again.
-Hint 1: When does "storing data" NOT transform data?
+**Alice**: When does "storing data" NOT transform data?
 
 **Bob**: I mean not to decode, transcode or compress!
 
@@ -30,17 +27,21 @@ Secondly, this is why I emphasize this:
 
 **Bob**: I am not talking about what happens the byte level. I am talking about you get the data back as you gave them to storage.
 
-**Alice**: But I _am_ talking at what happens at the byte level, and any other level. Why would something be fine to do at the byte level, but not fine to do at a higher level? I see this as a great (but common) conception limitation. Some technique is perceived as okay, or even beneficial, for one thing, but not for another. 
+**Alice**: What does it mean "get back THE data AS you gave it to storage"? There's an unspecified definition of equality there. Know that, I *am* talking at what happens at the byte level, but also what happens at any other level. Why would something be fine to do at the byte level, but not fine to do at a higher level? Are you saying what the file system does is fine, but what ORMs do is not? 
+
+I see this as a great (but common) conception limitation. Some technique is perceived as okay, or even beneficial, for one thing, but not for another. 
 
 **Bob**: Well, yeah: you don't cut a tree with a kitchen knife, or a banana with an axe. Different tools apply to different situations.
 
-**Alice**: No doubt. But it's easy to explain away with such a sound bite. This reasoning, if applied without really looking at the differences and similarities of each context, can lead to serious limitations. Machine language people resisted assembly. Assembly people resisted C. Now-a-days, such resistance sound ridiculous. But contemporarily, you'll have C programmers sneer at anything object oriented, or anything that is not typed, or not static. And if you're modern and accept dynamic and untyped languages, you might sneer at frameworks because they do "too much, too easily, and I don't have enough control". 
+**Alice**: No doubt. But it's easy to explain away with such a sound bite. This reasoning, if applied without really looking at the differences and similarities of each context, can lead to serious limitations. Machine language people resisted assembly. Assembly people resisted C. Now-a-days, such resistance sounds ridiculous. More contemporarily, you'll have some C programmers that will sneer at anything object oriented, or anything that is not typed, or not static. And if you're modern and accept dynamic and untyped languages, you might sneer at frameworks because they "do too much, too easily, and I don't have enough control". 
 
 **Bob**: But there is a difference between "machine language vs assembly" and "C vs interpreted languages".
 
-**Alice**: No doubt. And these differences make a difference. All I'm pointing out is that there's also a lot more in common than meets the eye at first, and that these similarities can be harnessed if detected. I thank the engineers of the recent computing history for making programming what it is today. But I'm also of the opinion that coding is carrying a too heavy a legacy from its close-to-hardware engineering origins. It limits the way coding could become. The term "coding" says it all. I'd like to see something resembling "telling a machine what you'd like it to do, or how you'd like it to behave", possibly even "converse (two-way) with a machine to come up with a desired behavior".
+**Alice**: No doubt. And these differences make a difference. All I'm pointing out is that there's also a lot more in common than meets the eye at first, and that these similarities can be harnessed if detected. 
+
+I thank the engineers of the recent computing history for making programming what it is today. But I'm also of the opinion that coding is carrying a too heavy a legacy from its close-to-hardware engineering origins. It limits the way coding could become. The term "coding" says it all. I'd like to see something resembling "telling a machine what you'd like it to do, or how you'd like it to behave", possibly even "converse (two-way) with a machine to come up with a desired behavior".
  
-**Alice**: But back to our subject: "Should stores transform data"? I say "storage always does that". You say "you need to get the same thing back". I say "you never (or rarely) do". Let's say I have:
+But back to our subject: "Should stores transform data"? I say "storage always does that". You say "you need to get the same thing back". I say "you never (or rarely) do". Let's say I have:
 `x = some_byte_array`
 and I store this.
 Then later, I read it out again:

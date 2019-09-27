@@ -54,6 +54,23 @@ are x and y the same?
 
 It doesn't matter because all that matters is that I can operate on it as I need to. "Same" is what mathematicians call an "equivalence relationship", and there's many functional/pragmatic ways to define what it means.
 
+To illustrate, do you have a problem with this (try it out!):
+```python
+my_bytearray = bytearray(b'bytes')
+# store this data
+with open('test', 'wb') as fp:
+    fp.write(my_bytearray)
+# read it back
+with open('test', 'rb') as fp:
+    the_bytearray_i_stored = fp.read()
+# the types are different
+assert type(my_bytearray) == bytearray
+assert type(the_bytearray_i_stored) == bytes
+# yet python considers them as equal
+assert w == ww
+# is python wrong?!?! (perhaps a C fanatic might say so, but that's another story...)
+```
+Personally... 
 I don't care of what anyone says about bytes or what they learned in school. 
 I don't work with bytes. I work with information, encapsulated in language constructs (objects, functions, etc.).
 I don't work with bytes (directly), and most people don't.
@@ -81,3 +98,7 @@ and that
 data = my_store[here]
 ```
 It's DRY, it's COC, and it's still SOC (serialization and storage were only coupled when making my_store). 
+
+(1) DRY: https://en.wikipedia.org/wiki/Don%27t_repeat_yourself
+(2) SOC: Separation Of Concerns: https://en.wikipedia.org/wiki/Separation_of_concerns
+(3) COC: Convention Over Configuration: https://en.wikipedia.org/wiki/Convention_over_configuration

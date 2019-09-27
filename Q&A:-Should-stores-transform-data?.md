@@ -86,19 +86,21 @@ data_from_store = store[here]
 data = my_deserializer(data_from_store)
 ```
 And if you remember to serializer-and-write and read-and-deserialize every time, good for you. But personally, I prefer to do this:
-```
+```python
 my_store = mk_store(store, my_serializer, my_deserializer)
 ```
 and then just do this
-```
+```python
 my_store[here] = data
 ```
 and that
-```
+```python
 data = my_store[here]
 ```
-It's DRY, it's COC, and it's still SOC (serialization and storage were only coupled when making my_store). 
+It's DRY (1), it's COC (2), and it's still SOC (3) (serialization and storage were only coupled when making my_store). 
 
 (1) DRY: https://en.wikipedia.org/wiki/Don%27t_repeat_yourself
+
 (2) SOC: Separation Of Concerns: https://en.wikipedia.org/wiki/Separation_of_concerns
+
 (3) COC: Convention Over Configuration: https://en.wikipedia.org/wiki/Convention_over_configuration

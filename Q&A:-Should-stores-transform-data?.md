@@ -13,7 +13,7 @@ You have three main aspects you can change more or less easily:
 - Indexing (or rather "key mapping" or "key transformation" (e.g. choosing that keys will be absolute file path or relative file paths, or tuples, or namedtuples, or dictionaries (yes, dictionaries, I said it), or custom "key" objects you made for a specific purpose).
 
 **Alice**: You can use JsonStore as is, if the data you're storing is a python dict and the values of that dict are all already Jsonizable.
-And if either of those two conditions are not met, you write code to bring it to that level, and there's a place in the store object to put that code (_obj_to_data) so that you can put that code where it belongs: Attached to(but not entangled with) the store object. And most of all remove it from where it DEFINITELY DOES NOT BELONG: The business logic code.
+And if either of those two conditions are not met, you write code to bring it to that level, and there's a place in the store object to put that code (`_obj_to_data`) so that you can put that code where it belongs: **Attached to (but not entangled with)** the store object. And most of all remove it from where it DEFINITELY DOES NOT BELONG: The business logic code.
 
 **Bob**: I see. But storage should only store and read, not _transform_ the data!
 
@@ -26,16 +26,15 @@ Hint 1: When does "storing data" NOT transform data?
 
 **Alice**: Storage transforms data. Almost always. But some of these transformations are taken for granted, because there's so often "attached" (i.e. "co-occur") with the raw process of storing.
 Secondly, this is why I emphasize this:
-_Attached to (but not entangled with) the store object._
+**Attached to (but not entangled with)** the store object.
 
-**Bob**: I am not talking about  what happens at bytes level. I am talking about you get the data back as you gave them to storage
+**Bob**: I am not talking about what happens the byte level. I am talking about you get the data back as you gave them to storage.
 
-**Alice**: I'm talking at what happens at the byte level, and every level. Why would something be fine to do at the byte level, but not fine to do at a higher level?
-I see this as a great (but common) thinking limitation. Some technique is perceived as okay, or even beneficial, for one thing, but not for another. 
+**Alice**: But I _am_ talking at what happens at the byte level, and any other level. Why would something be fine to do at the byte level, but not fine to do at a higher level? I see this as a great (but common) conception limitation. Some technique is perceived as okay, or even beneficial, for one thing, but not for another. 
 
 **Bob**: Well, yeah: you don't cut a tree with a kitchen knife, or a banana with an axe. Different tools apply to different situations.
 
-**Alice**: No doubt. But it's easy to explain away with such a reasoning, if applied without really looking at the differences and similarities of each context. Machine language people resisted assembly. Assembly people resisted C. Now that is forgotten. But contemporarily, you'll have C programmers sneer at anything object oriented, or anything that is not typed, or not static. And if you're modern and accept dynamic and untyped languages, you might sneer at frameworks because they do "too much, too easily, and I don't have enough control". 
+**Alice**: No doubt. But it's easy to explain away with such a sound bite. This reasoning, if applied without really looking at the differences and similarities of each context, can lead to serious limitations. Machine language people resisted assembly. Assembly people resisted C. Now-a-days, such resistance sound ridiculous. But contemporarily, you'll have C programmers sneer at anything object oriented, or anything that is not typed, or not static. And if you're modern and accept dynamic and untyped languages, you might sneer at frameworks because they do "too much, too easily, and I don't have enough control". 
 
 **Bob**: But there is a difference between "machine language vs assembly" and "C vs interpreted languages".
 

@@ -1,10 +1,14 @@
-**Q: Python has stuff like Object-Relational-Mappers (ORMs), a database API specification, etc. Why this?**
+**Q: Python has stuff like ORMs, DALs, DAOs, and even a database API specification: Why this?**
 
-Because py2store is neither of those. One thing python doesn't have much of are DAOs (Data Access Objects), which py2store offers, though that's not even the main point of it. 
+_Note: ORM: Object Relational Mapper, DAL: Data Abstraction Layer, DAO: Data Access Object_
 
-Consider the first paragraph of [PEP 249](https://www.python.org/dev/peps/pep-0249/): _"This API has been defined to encourage **similarity** between the Python modules that are used to access databases. By doing this, we hope to achieve a **consistency** leading to more **easily understood** modules, code that is generally more **portable** across databases, and a **broader reach** of database connectivity from Python."_
+Because py2store is neither of these. At least not completely. But it should be pointed out that our motivation is similar. Consider the first paragraph of the database API specification [PEP 249](https://www.python.org/dev/peps/pep-0249/): 
 
-py2store aims at these goals, but focusing on the most commonly used operations. The idea is to be able to offer interface consistency when ever possible, but always allowing one to still bring in specifics if needed. 
+_"This API has been defined to encourage **similarity** between the Python modules that are used to access databases. By doing this, we hope to achieve a **consistency** leading to more **easily understood** modules, code that is generally more **portable** across databases, and a **broader reach** of database connectivity from Python."_
+
+py2store would be more akin to a DAO or a DAL, but at a slightly higher level of abstraction than "database". The focus here is on _storage_: Saving and loading stuff. 
+
+There are many aspects of storage you may or may not want to control: (Physical) persistence, indexing, serialization, caching, validation, etc. What py2store offers are tools to specify all these things somewhere, and then interact with storage through the (python-)simplest API possible.
 
 **Q: You really expect me to learn yet another system?**
 

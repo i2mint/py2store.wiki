@@ -1,1 +1,0 @@
-Published to https://stackoverflow.com/questions/59904817/extending-wrapping-python-collections to collection ideas.

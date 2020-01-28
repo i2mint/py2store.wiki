@@ -7,9 +7,9 @@
 
 ## projects that use "class Meta"
 
-* Django's Model and Form definitions
-* WTForm
-* Marshmallow
+* Django's Model and Form definitions: https://docs.djangoproject.com/en/3.0/topics/db/models/ and https://docs.djangoproject.com/en/3.0/topics/forms/
+* WTForm: https://wtforms.readthedocs.io/en/stable/, https://flask-wtf.readthedocs.io/en/stable/
+* Marshmallow: https://marshmallow.readthedocs.io/en/stable/
 
 ## Techniques
 

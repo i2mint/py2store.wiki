@@ -11,7 +11,6 @@ Either tell the `__getitem__` how to handle each case, or add a _postget_ layer 
 Say you had a `LocalBinaryStore` and you wanted to get your data according to the extension of the filename: As a string if the extension is `.txt`, as a dict if it's `.json`, unpickle it if it's `.p`, and just get the raw binary otherwise. You could do it like this:
 
 ```python
-from io import BytesIO
 import pickle
 import json
 import os

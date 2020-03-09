@@ -1,3 +1,19 @@
+# delegation
+Right now I settled on delegation mainly (but still do some with subclassing). 
+But my delegation is not “complete”, but partial only. See `py2store.base.Store`. 
+It wraps a store instance, and redefines the interface methods in such a way that they go through the 
+interface methods (`__getitem__`, `__setitem__`, etc.)
+
+Settled on this after seriously trying out different approaches. This is the one that gave me the least resistance. But with age, it feels quite limited. 
+
+Possible routes of improvements:
+- Adding a "and forward everything else" functionality to `Stores`, so they don't filter out all non-declared methods. See ideas [in this blog post](https://programmingideaswithjake.wordpress.com/2015/05/23/python-decorator-for-simplifying-delegate-pattern/). 
+- Adding better forwarding of modules and names. Once wrapped in a `Store` everything becomes an `abc.Whatever`, which is annoying. How would I like it to show up? Well, simple: If a class named `MyClass` is named in `my_module`, I'd like it to show up as `my_module.MyClass`. 
+- Come back to a decorator and/or inheritance-based approach. Possibly with meta-classes? Perhaps delegation is not the way. Python doesn't seem to really support delegation well (see [stackoverflow answer](https://softwareengineering.stackexchange.com/questions/381140/delegation-pattern-in-python-is-it-unpopular-is-it-considered-not-pythonic)). If I take this approach, some serious debug-supporting tools need to be integrated, because inheritance approach became a mess, and decorator approaches definitely needed more easy introspection tools.
+
+
+# collections.abc interface
+
 What is a good approach to create base `collections.abc` interfaces that can be easily wrapped into key/value transformers?
 
 Consider the following code that provides a `Mapping` interface to listing and reading files. 

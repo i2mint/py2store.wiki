@@ -1,6 +1,5 @@
 
-# Tools to transform classes
-## Wrapping methods if they exist
+# Wrapping methods if they exist
 Consider cache_iter as it is:
 ```python
 def cache_iter(store=None, iter_to_container=list, name=None):

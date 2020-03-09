@@ -1,3 +1,37 @@
+
+# Tools to transform classes
+## Wrapping methods if they exist
+Consider this>
+```python
+def _define_keys_values_and_items_according_to_iter(cls):
+    if hasattr(cls, 'keys'):
+        def keys(self):
+            yield self.__iter__()
+        cls.keys = keys
+
+    if hasattr(cls, 'values'):
+        def values(self):
+            yield from (self[k] for k in self)
+        cls.values = values
+
+    if hasattr(cls, 'items'):
+        def items(self):
+            yield from ((k, self[k]) for k in self)
+        cls.items = items
+```
+Not dry. I'd rather something like thiis
+```python
+wrap_cls_method(cls):
+    def keys(self):
+        yield from self.__iter__()
+
+    def values(self):
+        yield from (self[k] for k in self)
+
+    def items(self):
+        yield from ((k, self[k]) for k in self)
+```
+
 # delegation
 Right now I settled on delegation mainly (but still do some with subclassing). 
 But my delegation is not “complete”, but partial only. See `py2store.base.Store`. 

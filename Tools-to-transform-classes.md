@@ -35,7 +35,7 @@ def cache_iter(store=None, iter_to_container=list, name=None):
         return cached_cls
 ```
 
-It seems the following, if made to work, would be more straight forward:
+It seems the following, if made to work, would be more straightforward:
 
 ```python
 def cache_iter(store=None, iter_to_container=list, name=None):

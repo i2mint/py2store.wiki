@@ -3,7 +3,7 @@
 
 
 # Overlaps with
-- sqlalchemy ([home](https://www.sqlalchemy.org/), 
+- sqlalchemy ([home](https://www.sqlalchemy.org/))
 
 # Related
 - Uri Template ([pypi](https://pypi.org/project/uri-template/), [github](https://github.com/plinss/uri_template/))

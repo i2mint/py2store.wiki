@@ -5,6 +5,5 @@
 # Overlaps with
 - sqlalchemy ([home](https://www.sqlalchemy.org/), 
 
-# Uses methods like
-
-
+# Related
+- Uri Template ([pypi](https://pypi.org/project/uri-template/), [github](https://github.com/plinss/uri_template/))

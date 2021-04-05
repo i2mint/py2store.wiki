@@ -20,8 +20,8 @@ class MiscStore(LocalBinaryStore):
     _postget_func_key = lambda self, k: os.path.splitext(k)[1]
     _postget_key_func = {
         '.txt': lambda v: v.decode(),
-        '.p': lambda v: pickle.loads(v),
-        '.json': lambda v: json.loads(v),
+        '.p': pickle.loads,
+        '.json': json.loads,
     }
     def __getitem__(self, k):
         func_key = self._postget_func_key(k)
@@ -34,8 +34,8 @@ In the solution above, if you needed to make the transformation logic available 
 ```python
 dflt_postget_key_func = {
         '.txt': lambda v: v.decode(),
-        '.p': lambda v: pickle.loads(v),
-        '.json': lambda v: json.loads(v),
+        '.p': pickle.loads,
+        '.json': json.loads,
     }
 
 extract_extension = lambda k: os.path.splitext(k)[1]

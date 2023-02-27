@@ -1,4 +1,8 @@
 
+# Misc
+
+In the [Repository Design Pattern](https://medium.com/@pererikbergman/repository-design-pattern-e28c0f3e4a30) article, the author reflected on which methods to include in his DAO "Repository Pattern" abstraction, coming up pretty much with the same list as I, for similar reasons.
+
 
 # Tried and abandoned approaches
 
